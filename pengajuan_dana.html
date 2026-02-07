@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Form Pengajuan Dana Operasional</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f5f6fa;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 24px 32px 40px 32px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      border-bottom: 2px solid #222;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .header-logo img {
+      height: 60px; /* atur tinggi logo */
+      margin-right: 16px;
+    }
+    .header-text {
+      line-height: 1.3;
+    }
+    .header-text .nama-pt {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .header-text .alamat {
+      font-size: 12px;
+      color: #555;
+    }
+    h1, h2 {
+      color: #1b3b5f;
+      margin-bottom: 12px;
+    }
+    .sub {
+      color: #666666;
+      font-size: 13px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 600;
+      color: #333333;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="date"] {
+      width: 100%;
+      padding: 8px 10px;
+      margin-top: 4px;
+      border-radius: 4px;
+      border: 1px solid #d0d7de;
+      box-sizing: border-box;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #d0d7de;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #f0f4f8;
+    }
+    .btn {
+      margin-top: 16px;
+      padding: 8px 16px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn-primary {
+      background-color: #1b7fbd;
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background-color: #e1e8ed;
+      color: #333333;
+      margin-left: 8px;
+    }
+    .summary {
+      margin-top: 28px;
+      padding: 16px;
+      border-radius: 6px;
+      background-color: #f8fbff;
+      border: 1px solid #d0e3ff;
+      white-space: pre-wrap;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 14px;
+    }
+    .small-note {
+      font-size: 11px;
+      color: #777777;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER DENGAN LOGO -->
+    <div class="header">
+      <div class="header-logo">
+        <!-- Ganti logo-haai.png dengan nama file logo Anda -->
+        <img src="logo-haai.png" alt="Logo PT HAAI ANANTA KARYA">
+      </div>
+      <div class="header-text">
+        <div class="nama-pt">PT HAAI ANANTA KARYA</div>
+        <div class="alamat">
+          Perumahan Grahamas Wanagati No. 8, Karyamulya, Kesambi, Kota Cirebon<br>
+          (+62) 851 1102 9480
+        </div>
+      </div>
+    </div>
+
+    <h1>Form Pengajuan Dana Operasional</h1>
+    <div class="sub">
+      PT HAAI ANANTA KARYA – pengajuan pencairan dana operasional dari tim operasional ke bagian finance.
+    </div>
+
+    <!-- Bagian informasi umum -->
+    <h2>Data Umum</h2>
+    <label>
+      Tanggal Pengajuan
+      <input type="date" id="tglPengajuan" />
+    </label>
+
+    <label>
+      Nama Kegiatan
+      <input type="text" id="namaKegiatan"
+        placeholder="Contoh: Handling Taiba Medina 08 Februari 2026" />
+    </label>
+
+    <label>
+      Jumlah Pax
+      <input type="number" id="jumlahPax" placeholder="Contoh: 45" />
+    </label>
+
+    <label>
+      Dibayarkan Kepada
+      <input type="text" id="dibayarkanKepada"
+        placeholder="Nama penerima dana" />
+    </label>
+
+    <!-- Bagian rincian pendanaan -->
+    <h2>Rincian Pendanaan</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 5%;">No</th>
+          <th style="width: 55%;">Tipe Pendanaan</th>
+          <th style="width: 40%;">Nilai (SAR)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><input type="text" id="tipe1" placeholder="Contoh: Tagihan Madinah" /></td>
+          <td><input type="number" id="nilai1" step="0.001" placeholder="1468" /></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><input type="text" id="tipe2" placeholder="Contoh: Tagihan Mekkah" /></td>
+          <td><input type="number" id="nilai2" step="0.001" placeholder="1468" /></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><input type="text" id="tipe3" placeholder="Contoh: Bandara Kepulangan" /></td>
+          <td><input type="number" id="nilai3" step="0.001" placeholder="2733" /></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><input type="text" id="tipe4" placeholder="Opsional" /></td>
+          <td><input type="number" id="nilai4" step="0.001" /></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <button class="btn btn-primary" onclick="hitungTotal()">Hitung Total</button>
+    <span id="infoTotal" class="small-note"></span>
+
+    <br />
+    <button class="btn btn-secondary" onclick="tampilkanRingkasan()">Tampilkan Ringkasan</button>
+
+    <!-- Ringkasan -->
+    <div class="summary" id="ringkasan">
+      Ringkasan pengajuan akan muncul di sini setelah Anda menekan tombol "Tampilkan Ringkasan".
+    </div>
+  </div>
+
+  <script>
+    function formatAngka(value) {
+      if (isNaN(value) || value === 0) return "0";
+      return value.toLocaleString("id-ID", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+    }
+
+    function hitungTotal() {
+      const n1 = parseFloat(document.getElementById("nilai1").value) || 0;
+      const n2 = parseFloat(document.getElementById("nilai2").value) || 0;
+      const n3 = parseFloat(document.getElementById("nilai3").value) || 0;
+      const n4 = parseFloat(document.getElementById("nilai4").value) || 0;
+
+      const total = n1 + n2 + n3 + n4;
+      document.getElementById("infoTotal").textContent = "TOTAL: SAR " + formatAngka(total);
+      return total;
+    }
+
+    function tampilkanRingkasan() {
+      const tgl = document.getElementById("tglPengajuan").value;
+      const namaKegiatan = document.getElementById("namaKegiatan").value;
+      const pax = document.getElementById("jumlahPax").value;
+      const penerima = document.getElementById("dibayarkanKepada").value;
+
+      const tipe1 = document.getElementById("tipe1").value;
+      const tipe2 = document.getElementById("tipe2").value;
+      const tipe3 = document.getElementById("tipe3").value;
+      const tipe4 = document.getElementById("tipe4").value;
+
+      const n1 = parseFloat(document.getElementById("nilai1").value) || 0;
+      const n2 = parseFloat(document.getElementById("nilai2").value) || 0;
+      const n3 = parseFloat(document.getElementById("nilai3").value) || 0;
+      const n4 = parseFloat(document.getElementById("nilai4").value) || 0;
+
+      const total = hitungTotal();
+
+      let rincian = "";
+      if (tipe1 || n1) rincian += `- ${tipe1 || "Item 1"} : SAR ${formatAngka(n1)}\n`;
+      if (tipe2 || n2) rincian += `- ${tipe2 || "Item 2"} : SAR ${formatAngka(n2)}\n`;
+      if (tipe3 || n3) rincian += `- ${tipe3 || "Item 3"} : SAR ${formatAngka(n3)}\n`;
+      if (tipe4 || n4) rincian += `- ${tipe4 || "Item 4"} : SAR ${formatAngka(n4)}\n`;
+
+      const teks =
+`PENGAJUAN DANA OPERASIONAL
+PT HAAI ANANTA KARYA
+
+Permohonan pencairan dana operasional untuk:
+${namaKegiatan || "-"}.
+
+Dana tersebut akan digunakan untuk kebutuhan operasional tim sesuai dengan rincian yang tertera.
+
+Tanggal Pengajuan : ${tgl || "-"}
+Jumlah Pax        : ${pax || "-"}
+Dibayarkan kepada : ${penerima || "-"}
+
+Rincian Pendanaan:
+${rincian || "-"}
+TOTAL : SAR ${formatAngka(total)}
+
+Persetujuan:
+CEO           : ______________________
+Finance       : ______________________
+Operation     : ______________________`;
+
+      document.getElementById("ringkasan").textContent = teks;
+    }
+  </script>
+</body>
+</html>
